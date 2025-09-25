@@ -1,0 +1,101 @@
+Environments
+.env
+.venv
+env/
+venv/
+ENV/
+env.bak/
+venv.bak/
+
+Database files
+*.db
+*.sqlite3
+
+Byte-compiled / optimized / DLL files
+pycache/
+*.py[cod]
+*$py.class
+
+IDE files
+.idea/
+.vscode/
+
+Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+pip-wheel-metadata/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+C extensions
+*.so
+
+Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+Unit test / coverage reports
+htmlcov/
+.tox/
+.nox/
+.coverage
+.coverage.*
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+*.py,cover
+.hypothesis/
+.pytest_cache/
+
+
+**Step 2: Delete the Old, Broken Git Folder**
+
+Your terminal shows you are using **Git Bash** (`MINGW64`), which is a crucial detail.
+1.  Run this command in your terminal to delete Git's "memory". This makes your project a regular folder again. **This command is safe for your project files.**
+    ```bash
+    rm -rf .git
+    ```
+
+**Step 3: Start the Upload Process Over (The Clean Way)**
+
+Now we will do the upload again from the beginning. Because the `.gitignore` file is already in place, it will work perfectly this time.
+
+1.  **Initialize a new, fresh Git repository:**
+    ```bash
+    git init
+    ```
+
+2.  **Add all the correct files** (it will now use the `.gitignore`):
+    ```bash
+    git add .
+    ```
+
+3.  **Commit the files:**
+    ```bash
+    git commit -m "Initial commit of project files"
+    ```
+
+4.  **Connect to your GitHub repository:**
+    ```bash
+    git remote add origin https://github.com/sarayu-patel/video-recommendation-system.git
+    ```
+    *(If you get an error that says `remote origin already exists`, first run `git remote remove origin` and then run the command above again).*
+
+5.  **Force push to GitHub:**
+    We use `--force` here because your GitHub repository might have the old, bad history from previous failed attempts. This command will completely overwrite it with your new, clean version.
+    ```bash
+    git push --force -u origin master
